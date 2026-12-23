@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DealFlow Hub — Экосистема цифровых сервисов и автовыдачи</title>
+  <meta name="description" content="DealFlow Hub — автоматическая выдача цифровых товаров, индивидуальных прокси и API-решений для бизнеса и Telegram-проектов." />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #121722;
+      --surface-hover: #181f2e;
+      --border: #232c3d;
+      --text: #eef2f8;
+      --muted: #93a1b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #142038 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 14, 20, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .logo {
+      font-weight: 800; font-size: 19px; letter-spacing: -0.3px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 12px var(--accent);
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #93c5fd; font-size: 13px; font-weight: 500; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 50px);
+      line-height: 1.15; letter-spacing: -0.02em;
+      max-width: 760px; margin: 0 auto 18px;
+    }
+    .hero p {
+      color: var(--muted); font-size: clamp(15px, 2vw, 18px);
+      max-width: 620px; margin: 0 auto 30px;
+    }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px; font-weight: 600; font-size: 15px;
+      transition: 0.18s ease; cursor: pointer; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-ghost {
+      background: var(--surface); color: var(--text); border-color: var(--border);
+    }
+    .btn-ghost:hover { background: var(--surface-hover); }
+
+    section { padding: 44px 0; }
+    .section-title { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 26px; }
+
+    .grid {
+      display: grid; gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: #33415c; transform: translateY(-2px); }
+    .status {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12px; font-weight: 600; padding: 4px 10px;
+      border-radius: 999px; width: fit-content; margin-bottom: 14px;
+    }
+    .st-live { background: rgba(34,197,94,0.12); color: #86efac; }
+    .st-beta { background: rgba(234,179,8,0.12); color: #fde047; }
+    .st-soon { background: rgba(168,85,247,0.12); color: #d8b4fe; }
+    .card h3 { font-size: 19px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .card-link {
+      font-size: 14px; font-weight: 600; color: #60a5fa;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .card-link:hover { text-decoration: underline; }
+
+    .features {
+      display: grid; gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+    .feat {
+      background: rgba(18, 23, 34, 0.65); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .feat strong { display: block; font-size: 16px; margin-bottom: 6px; }
+    .feat span { color: var(--muted); font-size: 14px; }
+
+    .legal-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 26px;
+    }
+    .legal-box h3 { font-size: 18px; margin: 18px 0 8px; }
+    .legal-box h3:first-child { margin-top: 0; }
+    .legal-box p, .legal-box li { color: var(--muted); font-size: 14px; }
+    .legal-box ul { padding-left: 18px; margin-top: 6px; display: grid; gap: 6px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 40px; padding: 28px 0 40px;
+      color: var(--muted); font-size: 13px;
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; gap: 14px;
+      justify-content: space-between; align-items: center;
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo"><span class="logo-dot"></span>DealFlow Hub</a>
+      <nav class="nav-links">
+        <a href="#services">Сервисы</a>
+        <a href="#benefits">Преимущества</a>
+        <a href="#offer">Оферта и возврат</a>
+        <a href="#contacts">Поддержка</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Автоматизация и цифровые сервисы 24/7</div>
+      <h1>Единый хаб цифровых товаров и инструментов автовыдачи</h1>
+      <p>
+        DealFlow Hub объединяет Telegram-магазин с моментальной доставкой, партнерский REST API
+        и решения для автоматизации заказов на цифровых площадках.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://t.me/dealflow_shop_bot" target="_blank" rel="noopener">
+          Открыть DealFlow Shop в Telegram
+        </a>
+        <a class="btn btn-ghost" href="#offer">Публичная оферта</a>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title">Экосистема сервисов</h2>
+      <p class="section-sub">Все проекты работают под единым стандартом качества и автоматической проверки наличия.</p>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="status st-live">● Работает</span>
+            <h3>DealFlow Shop</h3>
+            <p>
+              Telegram-бот и встроенный Mini App с круглосуточной автовыдачей индивидуальных
+              IPv4/IPv6 прокси, цифровых ключей и сервисных подписок.
+            </p>
+          </div>
+          <a class="card-link" href="https://t.me/dealflow_shop_bot" target="_blank" rel="noopener">
+            Перейти в @dealflow_shop_bot →
+          </a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="status st-beta">● Ранний доступ</span>
+            <h3>DealFlow API</h3>
+            <p>
+              Единый REST API для владельцев Telegram-ботов и реселлеров: синхронизация каталога,
+              оптовые тарифы, контроль остатков и вебхуки статусов.
+            </p>
+          </div>
+          <a class="card-link js-support-link" href="https://t.me/your_support" target="_blank" rel="noopener">
+            Запросить доступ →
+          </a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="status st-soon">● В разработке</span>
+            <h3>Автовыдача FunPay &amp; Playerok</h3>
+            <p>
+              Модули автоматической обработки заказов, мгновенной выдачи цифровых позиций
+              и уведомлений о продажах для торговых площадок.
+            </p>
+          </div>
+          <a class="card-link js-support-link" href="https://t.me/your_support" target="_blank" rel="noopener">
+            Узнать о запуске →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="benefits">
+      <h2 class="section-title">Как устроена работа</h2>
+      <p class="section-sub">Минимум ручных действий — максимум скорости и защиты покупателя.</p>
+      <div class="features">
+        <div class="feat">
+          <strong>Мгновенная выдача 24/7</strong>
+          <span>Цифровые позиции и прокси доставляются автоматически сразу после подтверждения оплаты.</span>
+        </div>
+        <div class="feat">
+          <strong>Защита от сбоев</strong>
+          <span>Перед списанием проверяется актуальное наличие. При ошибке поставщика средства возвращаются на баланс.</span>
+        </div>
+        <div class="feat">
+          <strong>Живая поддержка</strong>
+          <span>Оперативная помощь в Telegram по замене, настройке и партнерским интеграциям.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="offer">
+      <h2 class="section-title">Публичная оферта и политика возврата</h2>
+      <p class="section-sub">Актуальные условия использования сервисов DealFlow Hub.</p>
+      <div class="legal-box">
+        <h3>1. Общие положения</h3>
+        <p>
+          Сервис DealFlow Hub (dealflowhub.ru и официальный Telegram-бот @dealflow_shop_bot)
+          предоставляет доступ к покупке цифровых товаров, индивидуальных прокси-серверов и
+          программных решений в автоматическом режиме. Оформляя заказ, пользователь соглашается с данными правилами.
+        </p>
+
+        <h3>2. Оплата и доставка</h3>
+        <ul>
+          <li>Оплата производится через доступные в боте способы (внутренний баланс, Telegram Stars и подключенные платежные шлюзы).</li>
+          <li>Доставка цифрового товара осуществляется моментально в интерфейс Telegram-бота и Mini App после успешной оплаты.</li>
+        </ul>
+
+        <h3>3. Гарантия и возврат средств</h3>
+        <ul>
+          <li>Проверка работоспособности выданного товара осуществляется покупателем в течение 30 минут с момента получения.</li>
+          <li>В случае неработоспособности товара на момент выдачи или технического сбоя производится бесплатная замена либо полный возврат средств на баланс сервиса.</li>
+          <li>Товары надлежащего качества, данные которых были переданы покупателю, возврату не подлежат ввиду цифровой природы продукта.</li>
+        </ul>
+
+        <h3>4. Конфиденциальность</h3>
+        <p>
+          Сервис сохраняет только минимально необходимые технические данные для исполнения заказов
+          (идентификатор Telegram, историю покупок и транзакций) и не передает их третьим лицам,
+          за исключением случаев обработки платежей платежными провайдерами.
+        </p>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="legal-box" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px;">
+        <div>
+          <h3 style="margin:0 0 6px;">Служба поддержки DealFlow Hub</h3>
+          <p>Режим ответа: ежедневно с 10:00 до 22:00 (МСК). По вопросам заказов, замен и API:</p>
+        </div>
+        <a class="btn btn-primary js-support-link" href="https://t.me/your_support" target="_blank" rel="noopener">
+          Написать в поддержку (<span class="js-support-text">@your_support</span>)
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 DealFlow Hub (dealflowhub.ru)</span>
+      <span>Официальный бот: <a href="https://t.me/dealflow_shop_bot" style="color:#eef2f8;">@dealflow_shop_bot</a></span>
+    </div>
+  </footer>
+
+  <script>
+    // Замени на свой реальный username поддержки (без @)
+    const SUPPORT_TG = "nebulahelpbot_bot";
+
+    document.querySelectorAll(".js-support-link").forEach((el) => {
+      el.href = "https://t.me/" + SUPPORT_TG;
+    });
+    document.querySelectorAll(".js-support-text").forEach((el) => {
+      el.textContent = "@" + SUPPORT_TG;
+    });
+  </script>
+</body>
+</html>
